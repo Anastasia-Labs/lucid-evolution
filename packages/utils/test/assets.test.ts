@@ -1,5 +1,5 @@
-import { assert, test } from "vitest";
-import { assetsToValue, sortCanonical } from "../src/value.js";
+import { assert, test, vi } from "vitest";
+import { assetsToValue, sortCanonical, valueToAssets } from "../src/value.js";
 
 const unsortedAssets = {
   b7cafbba7e8d5dde2557c07254cd0e296bb581e72917a5179b4a00b04275726e61626c65546f6b656e:
@@ -52,4 +52,24 @@ test("CBOR equality after canonical sorting of Assets", () => {
     sortedAssetsCBOR,
     assetsToValue(sortCanonical(unsortedAssets)).to_cbor_hex(),
   );
+});
+
+test("assetsToValue work grows linearly with the number of policies", () => {
+  const policies = Array.from({ length: 500 }, (_, i) =>
+    i.toString(16).padStart(56, "0"),
+  );
+  // Two tokens per policy, with the units of a policy far apart
+  const assets = Object.fromEntries([
+    ["lovelace", 2_000_000n],
+    ...policies.map((policy) => [policy + "01", 1n]),
+    ...policies.map((policy) => [policy + "02", 2n]),
+  ]);
+
+  const slice = vi.spyOn(String.prototype, "slice");
+  const value = assetsToValue(assets);
+  const sliceCalls = slice.mock.calls.length;
+  slice.mockRestore();
+
+  assert.deepStrictEqual(valueToAssets(value), assets);
+  assert.isAtMost(sliceCalls, 5 * Object.keys(assets).length);
 });

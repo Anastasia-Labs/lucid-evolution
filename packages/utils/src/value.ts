@@ -40,15 +40,15 @@ export function assetsToValue(assets: Assets): CML.Value {
     const multiAsset = own(CML.MultiAsset.new());
     const lovelace = assets["lovelace"] ? BigInt(assets["lovelace"]) : 0n;
     const units = Object.keys(assets);
-    const policies = Array.from(
-      new Set(
-        units
-          .filter((unit) => unit !== "lovelace")
-          .map((unit) => unit.slice(0, 56)),
-      ),
-    );
-    for (const policy of policies) {
-      const policyUnits = units.filter((unit) => unit.slice(0, 56) === policy);
+    const unitsByPolicy = new Map<PolicyId, Unit[]>();
+    for (const unit of units) {
+      if (unit === "lovelace") continue;
+      const policy = unit.slice(0, 56);
+      const policyUnits = unitsByPolicy.get(policy);
+      if (policyUnits) policyUnits.push(unit);
+      else unitsByPolicy.set(policy, [unit]);
+    }
+    for (const [policy, policyUnits] of unitsByPolicy) {
       const assetsValue = own(CML.MapAssetNameToCoin.new());
       for (const unit of policyUnits) {
         assetsValue.insert(
