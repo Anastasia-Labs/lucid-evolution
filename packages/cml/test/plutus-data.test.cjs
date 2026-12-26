@@ -11,6 +11,7 @@ for (const build of ["node", "browser"]) {
     "map",
     "map-key",
     "bytes",
+    "native-script",
   ]) {
     test(`${build}: roundtrips and releases ${shape} nested 10,000 deep`, () => {
       const result = spawnSync(

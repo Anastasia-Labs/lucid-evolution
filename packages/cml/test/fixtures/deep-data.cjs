@@ -29,6 +29,26 @@ async function main() {
   const assert = require("node:assert/strict");
   const shape = process.argv[2];
   const depth = 10_000;
+  if (shape === "native-script") {
+    const raw = "82018183032081".repeat(depth / 2) + "820400";
+    const script = CML.NativeScript.from_cbor_hex(raw);
+    const reference = CML.Script.new_native(script);
+    script.free();
+    const copy = reference.as_native();
+    reference.free();
+    assert.equal(copy.to_cbor_hex(), raw);
+    assert.equal(copy.get_required_signers().len(), 0);
+    assert.equal(
+      copy.verify(0n, undefined, CML.Ed25519KeyHashList.new()),
+      true,
+    );
+    copy.free();
+    const minusOneOfNone =
+      CML.NativeScript.from_cbor_hex("83032080").as_script_n_of_k();
+    assert.equal(minusOneOfNone.n(), -1n);
+    process.stdout.write("ok\n");
+    return;
+  }
   const [prefix, leaf, suffix, nodePrefix, nodeSuffix] = {
     constr: ["d87981", "00", "", "d8799f", "ff"],
     "general-constr": ["d86682188081", "00", "", "d8669f18809f", "ffff"],

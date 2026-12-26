@@ -3,6 +3,7 @@
 
 pub mod canonical;
 pub mod cbor_encodings;
+mod native_script;
 pub mod serialization;
 pub mod utils;
 
@@ -137,7 +138,7 @@ impl DatumOption {
 }
 
 #[derive(
-    Clone, Debug, Hash, PartialEq, Eq, serde::Deserialize, serde::Serialize, schemars::JsonSchema,
+    Debug, Hash, PartialEq, Eq, serde::Deserialize, serde::Serialize, schemars::JsonSchema,
 )]
 pub enum NativeScript {
     ScriptPubkey(ScriptPubkey),
@@ -163,7 +164,7 @@ impl NativeScript {
         Self::ScriptAny(ScriptAny::new(native_scripts))
     }
 
-    pub fn new_script_n_of_k(n: u64, native_scripts: Vec<NativeScript>) -> Self {
+    pub fn new_script_n_of_k(n: i64, native_scripts: Vec<NativeScript>) -> Self {
         Self::ScriptNOfK(ScriptNOfK::new(n, native_scripts))
     }
 
@@ -263,7 +264,7 @@ impl ScriptInvalidHereafter {
 )]
 #[derivative(Hash, PartialEq, Eq)]
 pub struct ScriptNOfK {
-    pub n: u64,
+    pub n: i64,
     pub native_scripts: Vec<NativeScript>,
     #[serde(skip)]
     #[derivative(PartialEq = "ignore", Hash = "ignore")]
@@ -271,7 +272,7 @@ pub struct ScriptNOfK {
 }
 
 impl ScriptNOfK {
-    pub fn new(n: u64, native_scripts: Vec<NativeScript>) -> Self {
+    pub fn new(n: i64, native_scripts: Vec<NativeScript>) -> Self {
         Self {
             n,
             native_scripts,

@@ -1,5 +1,6 @@
+import * as CML from "@lucid-evolution/cml";
 import { expect, test } from "vitest";
-import { walletFromSeed } from "../src/index.js";
+import { discoverOwnUsedTxKeyHashes, walletFromSeed } from "../src/index.js";
 
 const seedPhrase =
   "zebra short room flavor rival capital fortune hip profit trust melody office depend adapt visa cycle february link tornado whisper physical kiwi film voyage";
@@ -95,4 +96,18 @@ test("WalletFromSeed - Address Enterprise", () => {
       addressType: "Enterprise",
     }),
   );
+});
+
+test("discoverOwnUsedTxKeyHashes - finds keys after a script that holds others", () => {
+  const [first, second, third] = ["11", "22", "33"].map((b) => b.repeat(28));
+  const key = (hash: string) => `8200581c${hash}`;
+  const scripts = `82820182820181${key(first)}${key(second)}${key(third)}`;
+  const tx = CML.Transaction.from_cbor_hex(
+    `84a3008001800200a101${scripts}f5f6`,
+  );
+  expect(discoverOwnUsedTxKeyHashes(tx, [first, second, third], [])).toEqual([
+    first,
+    second,
+    third,
+  ]);
 });
