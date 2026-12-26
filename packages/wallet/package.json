@@ -1,6 +1,11 @@
 {
   "name": "@lucid-evolution/wallet",
   "version": "0.4.9",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anastasia-Labs/lucid-evolution.git",
+    "directory": "packages/wallet"
+  },
   "description": "",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

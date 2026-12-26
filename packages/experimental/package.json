@@ -1,6 +1,11 @@
 {
   "name": "@lucid-evolution/experimental",
   "version": "0.1.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anastasia-Labs/lucid-evolution.git",
+    "directory": "packages/experimental"
+  },
   "description": "",
   "homepage": "https://github.com/anastasia-labs/lucid-evolution",
   "main": "./dist/esm/index.js",
