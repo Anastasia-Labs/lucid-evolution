@@ -181,7 +181,7 @@ impl NativeScript {
         ))
     }
 
-    pub fn new_script_n_of_k(n: u64, native_scripts: &NativeScriptList) -> Self {
+    pub fn new_script_n_of_k(n: i64, native_scripts: &NativeScriptList) -> Self {
         Self(cml_chain::transaction::NativeScript::new_script_n_of_k(
             n,
             native_scripts.clone().into(),
@@ -374,7 +374,7 @@ impl_wasm_conversions!(cml_chain::transaction::ScriptNOfK, ScriptNOfK);
 
 #[wasm_bindgen]
 impl ScriptNOfK {
-    pub fn n(&self) -> u64 {
+    pub fn n(&self) -> i64 {
         self.0.n
     }
 
@@ -382,7 +382,7 @@ impl ScriptNOfK {
         self.0.native_scripts.clone().into()
     }
 
-    pub fn new(n: u64, native_scripts: &NativeScriptList) -> Self {
+    pub fn new(n: i64, native_scripts: &NativeScriptList) -> Self {
         Self(cml_chain::transaction::ScriptNOfK::new(
             n,
             native_scripts.clone().into(),

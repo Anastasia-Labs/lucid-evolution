@@ -24002,7 +24002,7 @@ class ScriptNOfK {
      */
     n() {
         const ret = wasm.scriptnofk_n(this.__wbg_ptr);
-        return BigInt.asUintN(64, ret);
+        return ret;
     }
     /**
      * @returns {NativeScriptList}

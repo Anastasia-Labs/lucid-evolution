@@ -31,12 +31,7 @@ pub struct ScriptAllEncoding {
     pub native_scripts_encoding: LenEncoding,
 }
 
-#[derive(Clone, Debug, Default)]
-pub struct ScriptAnyEncoding {
-    pub len_encoding: LenEncoding,
-    pub tag_encoding: Option<cbor_event::Sz>,
-    pub native_scripts_encoding: LenEncoding,
-}
+pub type ScriptAnyEncoding = ScriptAllEncoding;
 
 #[derive(Clone, Debug, Default)]
 pub struct ScriptInvalidBeforeEncoding {

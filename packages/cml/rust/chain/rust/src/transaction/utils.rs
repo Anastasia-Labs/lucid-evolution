@@ -116,25 +116,13 @@ pub type RequiredSignersSet = BTreeSet<Ed25519KeyHash>;
 
 impl From<&NativeScript> for RequiredSignersSet {
     fn from(script: &NativeScript) -> Self {
-        fn from_scripts(scripts: &[NativeScript]) -> RequiredSignersSet {
-            scripts.iter().fold(BTreeSet::new(), |mut set, s| {
-                RequiredSignersSet::from(s).iter().for_each(|pk| {
-                    set.insert(*pk);
-                });
-                set
+        script
+            .walk()
+            .filter_map(|(script, _)| match script {
+                NativeScript::ScriptPubkey(spk) => Some(spk.ed25519_key_hash),
+                _ => None,
             })
-        }
-        match script {
-            NativeScript::ScriptPubkey(spk) => {
-                let mut set = BTreeSet::new();
-                set.insert(spk.ed25519_key_hash);
-                set
-            }
-            NativeScript::ScriptAll(all) => from_scripts(&all.native_scripts),
-            NativeScript::ScriptAny(any) => from_scripts(&any.native_scripts),
-            NativeScript::ScriptNOfK(ofk) => from_scripts(&ofk.native_scripts),
-            _ => BTreeSet::new(),
-        }
+            .collect()
     }
 }
 

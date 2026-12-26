@@ -60,49 +60,32 @@ impl NativeScript {
         upper_bound: Option<Slot>,
         key_hashes: &Vec<Ed25519KeyHash>,
     ) -> bool {
-        fn verify_helper(
-            script: &NativeScript,
-            lower_bound: Option<Slot>,
-            upper_bound: Option<Slot>,
-            key_hashes: &Vec<Ed25519KeyHash>,
-        ) -> bool {
-            match &script {
+        // How many scripts hold in each list being checked, and whether this script does.
+        let mut held = vec![0];
+        for (script, listed) in self.walk() {
+            let holds = match script {
                 NativeScript::ScriptPubkey(pub_key) => {
                     key_hashes.contains(&pub_key.ed25519_key_hash)
                 }
-                NativeScript::ScriptAll(script_all) => {
-                    script_all.native_scripts.iter().all(|sub_script| {
-                        verify_helper(sub_script, lower_bound, upper_bound, key_hashes)
-                    })
+                NativeScript::ScriptInvalidBefore(timelock_start) => {
+                    lower_bound.is_some_and(|tx_slot| tx_slot >= timelock_start.before)
                 }
-                NativeScript::ScriptAny(script_any) => {
-                    script_any.native_scripts.iter().any(|sub_script| {
-                        verify_helper(sub_script, lower_bound, upper_bound, key_hashes)
-                    })
+                NativeScript::ScriptInvalidHereafter(timelock_expiry) => {
+                    upper_bound.is_some_and(|tx_slot| tx_slot < timelock_expiry.after)
                 }
-                NativeScript::ScriptNOfK(script_atleast) => {
-                    script_atleast
-                        .native_scripts
-                        .iter()
-                        .map(|sub_script| {
-                            verify_helper(sub_script, lower_bound, upper_bound, key_hashes)
-                        })
-                        .filter(|r| *r)
-                        .count()
-                        >= script_atleast.n as usize
+                _ if !listed => {
+                    held.push(0);
+                    continue;
                 }
-                NativeScript::ScriptInvalidBefore(timelock_start) => match lower_bound {
-                    Some(tx_slot) => tx_slot >= timelock_start.before,
-                    _ => false,
-                },
-                NativeScript::ScriptInvalidHereafter(timelock_expiry) => match upper_bound {
-                    Some(tx_slot) => tx_slot < timelock_expiry.after,
-                    _ => false,
-                },
-            }
+                NativeScript::ScriptAll(all) => held.pop() == Some(all.native_scripts.len()),
+                NativeScript::ScriptAny(_) => held.pop() > Some(0),
+                NativeScript::ScriptNOfK(n_of_k) => {
+                    held.pop().is_some_and(|count| count as i64 >= n_of_k.n)
+                }
+            };
+            *held.last_mut().expect("the script itself") += usize::from(holds);
         }
-
-        verify_helper(self, lower_bound, upper_bound, key_hashes)
+        held == [1]
     }
 }
 

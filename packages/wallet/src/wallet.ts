@@ -354,32 +354,14 @@ export function discoverOwnUsedTxKeyHashes(
 
     // key hashes from scripts
     const scripts = own(own(tx.witness_set()).native_scripts());
-    function keyHashFromScript(scripts: CML.NativeScriptList) {
+    if (scripts) {
       for (let i = 0; i < scripts.len(); i++) {
-        const script = own(scripts.get(i));
-        if (script.kind() === 0) {
-          const keyHash = own(
-            own(script.as_script_pubkey())?.ed25519_key_hash(),
-          )?.to_hex();
-          usedKeyHashes.push(keyHash);
-        }
-        if (script.kind() === 1) {
-          keyHashFromScript(own(own(script.as_script_all())!.native_scripts()));
-          return;
-        }
-        if (script.kind() === 2) {
-          keyHashFromScript(own(own(script.as_script_any())!.native_scripts()));
-          return;
-        }
-        if (script.kind() === 3) {
-          keyHashFromScript(
-            own(own(script.as_script_n_of_k())!.native_scripts()),
-          );
-          return;
+        const signers = own(own(scripts.get(i)).get_required_signers());
+        for (let j = 0; j < signers.len(); j++) {
+          usedKeyHashes.push(own(signers.get(j)).to_hex());
         }
       }
     }
-    if (scripts) keyHashFromScript(scripts);
 
     // keyHashes from required signers
     const requiredSigners = own(txBody.required_signers());
