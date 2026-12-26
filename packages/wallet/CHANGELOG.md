@@ -1,5 +1,20 @@
 # @lucid-evolution/wallet
 
+## 0.4.9
+
+### Patch Changes
+
+- [#786](https://github.com/Anastasia-Labs/lucid-evolution/pull/786) [`cb5b4f6`](https://github.com/Anastasia-Labs/lucid-evolution/commit/cb5b4f6675646931f6b8ca5ef80c5c498459dc55) Thanks [@colll78](https://github.com/colll78)! - Read native scripts with a negative `n of k` count, which the ledger allows, and native scripts of any nesting depth. A count above the signed 64-bit maximum, and a script list that ends before its declared length, are now refused, as the ledger does.
+
+  Seed wallets sign for their keys in every native script of a transaction. They used to stop looking after the first script that holds others.
+
+- Updated dependencies [[`cb5b4f6`](https://github.com/Anastasia-Labs/lucid-evolution/commit/cb5b4f6675646931f6b8ca5ef80c5c498459dc55)]:
+  - @lucid-evolution/cml@0.1.3
+  - @lucid-evolution/core-types@0.5.3
+  - @lucid-evolution/core-utils@0.2.3
+  - @lucid-evolution/sign_data@0.2.3
+  - @lucid-evolution/utils@0.3.1
+
 ## 0.4.8
 
 ### Patch Changes
