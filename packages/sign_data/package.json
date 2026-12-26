@@ -1,6 +1,11 @@
 {
   "name": "@lucid-evolution/sign_data",
   "version": "0.2.3",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anastasia-Labs/lucid-evolution.git",
+    "directory": "packages/sign_data"
+  },
   "description": "",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

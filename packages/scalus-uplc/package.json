@@ -1,6 +1,11 @@
 {
   "name": "@lucid-evolution/scalus-uplc",
   "version": "0.2.5",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anastasia-Labs/lucid-evolution.git",
+    "directory": "packages/scalus-uplc"
+  },
   "description": "Scalus-backed local UPLC evaluator adapter for Lucid Evolution",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

@@ -1,6 +1,11 @@
 {
   "name": "@lucid-evolution/tx-graph",
   "version": "0.1.9",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Anastasia-Labs/lucid-evolution.git",
+    "directory": "packages/tx-graph"
+  },
   "description": "Transaction graph tracing and rendering utilities for Lucid Evolution",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
