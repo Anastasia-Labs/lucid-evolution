@@ -1,5 +1,12 @@
 # @lucid-evolution/core-types
 
+## 0.5.3
+
+### Patch Changes
+
+- Updated dependencies [[`cb5b4f6`](https://github.com/Anastasia-Labs/lucid-evolution/commit/cb5b4f6675646931f6b8ca5ef80c5c498459dc55)]:
+  - @lucid-evolution/cml@0.1.3
+
 ## 0.5.2
 
 ### Patch Changes

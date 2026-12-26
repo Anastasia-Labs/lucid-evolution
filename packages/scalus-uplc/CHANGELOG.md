@@ -1,5 +1,13 @@
 # @lucid-evolution/scalus-uplc
 
+## 0.2.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @lucid-evolution/core-types@0.5.3
+  - @lucid-evolution/core-utils@0.2.3
+
 ## 0.2.4
 
 ### Patch Changes
